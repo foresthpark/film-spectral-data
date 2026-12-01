@@ -4,6 +4,10 @@
   --text: #1c1c1e;
   --muted: #6b6b70;
   --border: #e4e4e0;
+  /* Controls (buttons, tabs, selects, search) share one size, edge and state set. */
+  --control-border: #c8c8c2;
+  --control-height: 36px;
+  --control-radius: 4px;
   --accent: #b5532a;
   --accent-text: #ffffff;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -25,6 +29,7 @@
     --text: #f2f2f0;
     --muted: #a0a0a6;
     --border: #2f2f33;
+    --control-border: #4a4a50;
     --accent: #e07a4a;
     --accent-text: #141415;
     --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -53,6 +58,8 @@ a {
 }
 
 a:focus-visible,
+button:focus-visible,
+select:focus-visible,
 .search:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
@@ -87,9 +94,10 @@ code {
 
 .search {
   width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-small);
+  height: var(--control-height);
+  padding: 0 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
   background: var(--bg);
   color: var(--text);
   font: inherit;
@@ -174,19 +182,84 @@ h1 {
   max-width: 70ch;
 }
 
-.button {
-  display: inline-block;
-  padding: 10px 16px;
-  border-radius: var(--radius-small);
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+/*
+ * Buttons: a quiet outlined control in the text colour, like a key on a piece of lab equipment.
+ * Colour is kept for focus and the current tab; a small mono tag states what the button costs or
+ * opens (a PDF, a download size).
+ */
+.button,
+.select {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control-height);
+  padding: 0 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 14px/1 var(--sans);
   text-decoration: none;
-  transition: transform 0.15s ease;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.button:hover,
+.select:hover {
+  border-color: color-mix(in srgb, var(--text) 45%, var(--surface));
+  background: color-mix(in srgb, var(--text) 5%, var(--surface));
 }
 
 .button:active {
-  transform: translateY(1px);
+  background: color-mix(in srgb, var(--text) 10%, var(--surface));
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--muted);
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.button-tag svg {
+  width: 9px;
+  height: 9px;
+}
+
+.select {
+  padding-right: 32px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+  }
 }
 
 .datasheet-note,
@@ -317,6 +390,26 @@ h1 {
   margin-right: 5px;
   border-radius: 2px;
   vertical-align: -1px;
+  background: var(--swatch);
+}
+
+/* Dashed series: a striped swatch, so the line style shows in the legend and not only the colour. */
+.legend-item i.dashed {
+  width: 14px;
+  height: 3px;
+  border-radius: 0;
+  vertical-align: 3px;
+  background: repeating-linear-gradient(90deg, var(--swatch) 0 5px, transparent 5px 8px);
+}
+
+.chart .reference {
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+}
+
+.chart .reference-label {
+  fill: var(--muted);
+  font-size: 10px;
 }
 
 .credit {
@@ -325,6 +418,171 @@ h1 {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 12px;
+  /* Licence texts include long URLs that would otherwise widen the page on phones. */
+  overflow-wrap: anywhere;
+}
+
+/* Stock page tabs, and the datasheet views */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 24px 0 16px;
+  padding: 3px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--control-border);
+  border-radius: calc(var(--control-radius) + 3px);
+  background: var(--surface);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--control-height) - 8px);
+  padding: 0 12px;
+  border-radius: var(--control-radius);
+  color: var(--text);
+  text-decoration: none;
+  font: 500 14px/1 var(--sans);
+}
+
+.tabs a:hover {
+  background: var(--bg);
+}
+
+.tabs a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tabs a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.research > .muted,
+.stock > .muted {
+  max-width: 80ch;
+}
+
+.verdict {
+  max-width: 80ch;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--verdict-color);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--verdict-color) 10%, transparent);
+}
+
+.verdict-inconclusive {
+  --verdict-color: var(--muted);
+}
+
+.verdict-fail {
+  --verdict-color: #c0392b;
+}
+
+.verdict-pass {
+  --verdict-color: #2e9e5b;
+}
+
+.notes {
+  margin-top: 24px;
+  max-width: 900px;
+}
+
+.notes h2 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+
+.notes li {
+  margin-bottom: 6px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.notes table {
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.notes th,
+.notes td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.notes thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hash {
+  font-size: 11px;
+  word-break: break-all;
+}
+
+/* Live render */
+
+.live {
+  margin-top: 32px;
+  max-width: 900px;
+}
+
+.live h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.live-score {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.live-controls[hidden],
+.live-compare[hidden],
+.live-status[hidden] {
+  display: none;
+}
+
+.live-exposure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-ev {
+  width: min(260px, 50vw);
+  accent-color: var(--accent);
+}
+
+.live-ev-value {
+  min-width: 6ch;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The live render is the film layer of a compare view: the original underneath, the canvas on top. */
+.compare canvas.compare-film {
+  display: block;
+  width: 100%;
 }
 
 /* Examples: before/after sliders */

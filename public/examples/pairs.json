@@ -1,0 +1,358 @@
+{
+ "agfa_agfachrome_100": {
+  "film": "agfa_agfachrome_100",
+  "paper": null
+ },
+ "agfa_agfachrome_200": {
+  "film": "agfa_agfachrome_200",
+  "paper": null
+ },
+ "agfa_agfachrome_50": {
+  "film": "agfa_agfachrome_50",
+  "paper": null
+ },
+ "agfa_portrait_xps_160": {
+  "film": "agfa_portrait_xps_160",
+  "paper": "kodak_portra_endura"
+ },
+ "cinestill_400d": {
+  "film": "cinestill_400d",
+  "paper": "kodak_portra_endura"
+ },
+ "cinestill_800t": {
+  "film": "cinestill_800t",
+  "paper": "kodak_portra_endura"
+ },
+ "fotufilm_infrared_color": {
+  "film": "fotufilm_infrared_color",
+  "paper": null
+ },
+ "fujifilm_64t_type_ii": {
+  "film": "fujifilm_64t_type_ii",
+  "paper": null
+ },
+ "fujifilm_acros_100_ii": {
+  "film": "fujifilm_acros_100_ii",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "fujifilm_astia_100f": {
+  "film": "fujifilm_astia_100f",
+  "paper": null
+ },
+ "fujifilm_c200": {
+  "film": "fujifilm_c200",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_crystal_archive_typeii": {
+  "film": "kodak_portra_400",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_eterna_250": {
+  "film": "fujifilm_eterna_250",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_250d": {
+  "film": "fujifilm_eterna_250d",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_400": {
+  "film": "fujifilm_eterna_400",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_500": {
+  "film": "fujifilm_eterna_500",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_cp_3513di": {
+  "film": "kodak_portra_400",
+  "paper": "fujifilm_eterna_cp_3513di"
+ },
+ "fujifilm_eterna_cp_3514di": {
+  "film": "kodak_portra_400",
+  "paper": "fujifilm_eterna_cp_3514di"
+ },
+ "fujifilm_eterna_cp_3521xd": {
+  "film": "kodak_portra_400",
+  "paper": "fujifilm_eterna_cp_3521xd"
+ },
+ "fujifilm_eterna_cp_3523xd": {
+  "film": "kodak_portra_400",
+  "paper": "fujifilm_eterna_cp_3523xd"
+ },
+ "fujifilm_eterna_vivid_160": {
+  "film": "fujifilm_eterna_vivid_160",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_vivid_250d": {
+  "film": "fujifilm_eterna_vivid_250d",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_eterna_vivid_500": {
+  "film": "fujifilm_eterna_vivid_500",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_f64d": {
+  "film": "fujifilm_f64d",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_pro_160c": {
+  "film": "fujifilm_pro_160c",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_pro_160ns": {
+  "film": "fujifilm_pro_160ns",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_pro_160s": {
+  "film": "fujifilm_pro_160s",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_pro_400h": {
+  "film": "fujifilm_pro_400h",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_pro_800z": {
+  "film": "fujifilm_pro_800z",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_provia_100f": {
+  "film": "fujifilm_provia_100f",
+  "paper": null
+ },
+ "fujifilm_provia_400f": {
+  "film": "fujifilm_provia_400f",
+  "paper": null
+ },
+ "fujifilm_provia_400x": {
+  "film": "fujifilm_provia_400x",
+  "paper": null
+ },
+ "fujifilm_reala_100": {
+  "film": "fujifilm_reala_100",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_reala_500d": {
+  "film": "fujifilm_reala_500d",
+  "paper": "kodak_2383"
+ },
+ "fujifilm_reala_ace": {
+  "film": "fujifilm_reala_ace",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_sensia_100": {
+  "film": "fujifilm_sensia_100",
+  "paper": null
+ },
+ "fujifilm_sensia_200": {
+  "film": "fujifilm_sensia_200",
+  "paper": null
+ },
+ "fujifilm_sensia_400": {
+  "film": "fujifilm_sensia_400",
+  "paper": null
+ },
+ "fujifilm_superia_1600": {
+  "film": "fujifilm_superia_1600",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_superia_200": {
+  "film": "fujifilm_superia_200",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_true_definition_400": {
+  "film": "fujifilm_true_definition_400",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "fujifilm_velvia_100": {
+  "film": "fujifilm_velvia_100",
+  "paper": null
+ },
+ "fujifilm_velvia_100f": {
+  "film": "fujifilm_velvia_100f",
+  "paper": null
+ },
+ "fujifilm_velvia_50": {
+  "film": "fujifilm_velvia_50",
+  "paper": null
+ },
+ "fujifilm_xtra_400": {
+  "film": "fujifilm_xtra_400",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "harman_phoenix_200": {
+  "film": "harman_phoenix_200",
+  "paper": "kodak_portra_endura"
+ },
+ "ilford_delta_3200": {
+  "film": "ilford_delta_3200",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "ilford_fp4_plus": {
+  "film": "ilford_fp4_plus",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "ilford_hp5_plus": {
+  "film": "ilford_hp5_plus",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "ilford_mgrc_deluxe_grade2": {
+  "film": "kodak_portra_400",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "kodak_2302": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_2302"
+ },
+ "kodak_2383": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_2383"
+ },
+ "kodak_2393": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_2393"
+ },
+ "kodak_aerochrome_1443": {
+  "film": "kodak_aerochrome_1443",
+  "paper": null
+ },
+ "kodak_aerocolor_2460": {
+  "film": "kodak_aerocolor_2460",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_doublex": {
+  "film": "kodak_doublex",
+  "paper": "fujifilm_crystal_archive_typeii"
+ },
+ "kodak_ektachrome_100": {
+  "film": "kodak_ektachrome_100",
+  "paper": null
+ },
+ "kodak_ektacolor_edge": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_ektacolor_edge"
+ },
+ "kodak_ektar_100": {
+  "film": "kodak_ektar_100",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_endura_premier": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_endura_premier"
+ },
+ "kodak_exr_100t": {
+  "film": "kodak_exr_100t",
+  "paper": "kodak_2383"
+ },
+ "kodak_gold_200": {
+  "film": "kodak_gold_200",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_kodachrome_200": {
+  "film": "kodak_kodachrome_200",
+  "paper": null
+ },
+ "kodak_kodachrome_25": {
+  "film": "kodak_kodachrome_25",
+  "paper": null
+ },
+ "kodak_kodachrome_64": {
+  "film": "kodak_kodachrome_64",
+  "paper": null
+ },
+ "kodak_kodacolor_100": {
+  "film": "kodak_kodacolor_100",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_160": {
+  "film": "kodak_portra_160",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_400": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_400nc": {
+  "film": "kodak_portra_400nc",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_400vc": {
+  "film": "kodak_portra_400vc",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_800": {
+  "film": "kodak_portra_800",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_800_push1": {
+  "film": "kodak_portra_800_push1",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_800_push2": {
+  "film": "kodak_portra_800_push2",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_portra_endura": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_supra_endura": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_supra_endura"
+ },
+ "kodak_tmax_100": {
+  "film": "kodak_tmax_100",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "kodak_trix": {
+  "film": "kodak_trix",
+  "paper": null
+ },
+ "kodak_trix400_d76_8min": {
+  "film": "kodak_trix400_d76_8min",
+  "paper": "ilford_mgrc_deluxe_grade2"
+ },
+ "kodak_ultra_endura": {
+  "film": "kodak_portra_400",
+  "paper": "kodak_ultra_endura"
+ },
+ "kodak_ultramax_400": {
+  "film": "kodak_ultramax_400",
+  "paper": "kodak_portra_endura"
+ },
+ "kodak_verita_200d": {
+  "film": "kodak_verita_200d",
+  "paper": "kodak_2383"
+ },
+ "kodak_vision3_200t": {
+  "film": "kodak_vision3_200t",
+  "paper": "kodak_2383"
+ },
+ "kodak_vision3_250d": {
+  "film": "kodak_vision3_250d",
+  "paper": "kodak_2383"
+ },
+ "kodak_vision3_500t": {
+  "film": "kodak_vision3_500t",
+  "paper": "kodak_2383"
+ },
+ "kodak_vision3_50d": {
+  "film": "kodak_vision3_50d",
+  "paper": "kodak_2383"
+ },
+ "konica_professional_160": {
+  "film": "konica_professional_160",
+  "paper": "kodak_portra_endura"
+ },
+ "lomography_color_100": {
+  "film": "lomography_color_100",
+  "paper": "kodak_portra_endura"
+ },
+ "lomography_lomochrome_metropolis": {
+  "film": "lomography_lomochrome_metropolis",
+  "paper": "kodak_portra_endura"
+ },
+ "lomography_lomochrome_turquoise": {
+  "film": "lomography_lomochrome_turquoise",
+  "paper": "kodak_portra_endura"
+ }
+}

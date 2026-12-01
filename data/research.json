@@ -1,0 +1,42 @@
+{
+  "kodak_portra_400": {
+    "source": {
+      "title": "Kodak Professional Portra 400 Film",
+      "publication": "E-4050",
+      "revision": "1-25",
+      "publisher": "Kodak Alaris",
+      "page": 4,
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+      "exposure": "Daylight",
+      "densitometer": "Status M",
+      "processing": "C-41"
+    },
+    "folder": "reference/datasheets/portra_400",
+    "reports": {
+      "dir": "docs/measurements",
+      "suffix": "-portra400-stored-profile.json"
+    },
+    "uncertaintyD": 0.015,
+    "madeBy": "Grain Bridge reference/datasheets/extract_kodak.py"
+  },
+  "kodak_portra_160": {
+    "source": {
+      "title": "Kodak Professional Portra 160 Film",
+      "publication": "E-4051",
+      "revision": "1-25",
+      "publisher": "Kodak Alaris",
+      "page": 4,
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+      "exposure": "Daylight",
+      "densitometer": "Status M",
+      "processing": "C-41"
+    },
+    "folder": "reference/datasheets/portra_160",
+    "reports": {
+      "dir": "docs/measurements",
+      "suffix": "-portra160-stored-profile.json"
+    },
+    "uncertaintyD": 0.015,
+    "madeBy": "Grain Bridge reference/datasheets/extract_kodak.py"
+  }
+}

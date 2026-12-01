@@ -1,9 +1,10 @@
 import "./style.css";
 import type { ExamplePhoto } from "./examples.ts";
-import { stockDetail } from "./stock-detail.ts";
+import { stockDetail, tabsFor, type Tab } from "./stock-detail.ts";
 import { stockGrid } from "./stock-grid.ts";
 import { stockList } from "./stock-list.ts";
-import type { Stock, StockSummary } from "./types.ts";
+import type { Research, Stock, StockSummary } from "./types.ts";
+import type { EngineParity } from "./live-view.ts";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
@@ -23,35 +24,77 @@ const browse = app.querySelector<HTMLDetailsElement>(".browse")!;
 const phone = matchMedia("(max-width: 760px)");
 const content = app.querySelector<HTMLElement>(".content")!;
 
-const stocks: StockSummary[] = await fetch("data/index.json").then((response) => response.json());
+// `vp dev` reads local/data, which adds what is not published: datasheet readings and the live engine.
+// Production builds read the public catalogue only, and Vite drops the dev-only code below.
+const IS_LOCAL = import.meta.env.DEV;
+const DATA = IS_LOCAL ? "local/data" : "data";
+
+const stocks: StockSummary[] = await fetch(`${DATA}/index.json`).then((response) =>
+  response.json(),
+);
 // Example renders are optional: the site still works before scripts/render-examples.py has run.
 const photos: ExamplePhoto[] = await fetch("examples/index.json")
   .then((response) => (response.ok ? response.json() : []))
   .catch(() => []);
+// The live engine's measured accuracy; local only, and optional like the examples.
+const parity: EngineParity | null = IS_LOCAL
+  ? await fetch("local/engine/parity.json")
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null)
+  : null;
 const loaded = new Map<string, Stock>();
+const loadedResearch = new Map<string, Research>();
+
+/** The route is #/<stock-id> or #/<stock-id>/<tab>; a bare stock id opens the simulation profile. */
+function route(): { id: string | null; tab: Tab } {
+  const [id, tab] = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+  const stock = stocks.find((candidate) => candidate.id === id);
+  if (!stock) return { id: null, tab: "simulation" };
+  const tabs = tabsFor(stock, photos);
+  return { id, tab: tabs.includes(tab as Tab) ? (tab as Tab) : "simulation" };
+}
 
 function selectedId(): string | null {
-  const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-  return stocks.some((stock) => stock.id === id) ? id : null;
+  return route().id;
+}
+
+async function fetchJson<T>(cache: Map<string, T>, id: string, url: string): Promise<T> {
+  const cached = cache.get(id);
+  if (cached) return cached;
+  const value: T = await fetch(url).then((response) => response.json());
+  cache.set(id, value);
+  return value;
 }
 
 function renderNav() {
   nav.innerHTML = stockList(stocks, search.value, selectedId());
 }
 
+/** Shows a message instead of leaving the previous page up when a render throws. */
+async function showContent() {
+  try {
+    await renderContent();
+  } catch (error) {
+    console.error(error);
+    content.innerHTML = `<p class="empty">This page could not be shown. Try reloading.</p>`;
+  }
+}
+
 async function renderContent() {
-  const id = selectedId();
+  const { id, tab } = route();
+  const requested = location.hash;
   if (!id) {
     content.innerHTML = welcome() + stockGrid(stocks, search.value, photos);
     document.title = "Film spectral data";
     return;
   }
-  const stock: Stock =
-    loaded.get(id) ?? (await fetch(`data/stocks/${id}.json`).then((response) => response.json()));
-  loaded.set(id, stock);
-  // A newer click may have landed while this one loaded.
-  if (selectedId() !== id) return;
-  content.innerHTML = stockDetail(stock, stocks, photos);
+  const stock = await fetchJson(loaded, id, `${DATA}/stocks/${id}.json`);
+  const research = stock.hasResearch
+    ? await fetchJson(loadedResearch, id, `${DATA}/research/${id}.json`)
+    : null;
+  // A newer click or tab change may have landed while this one loaded.
+  if (location.hash !== requested) return;
+  content.innerHTML = stockDetail(stock, stocks, photos, tab, research, parity);
   document.title = `${stock.name} · Film spectral data`;
 }
 
@@ -76,15 +119,22 @@ search.addEventListener("input", () => {
   if (selectedId()) {
     if (phone.matches) browse.open = true;
   } else {
-    void renderContent();
+    void showContent();
   }
 });
 window.addEventListener("hashchange", () => {
   syncBrowse();
   renderNav();
-  void renderContent();
+  void showContent();
 });
 phone.addEventListener("change", syncBrowse);
+if (IS_LOCAL)
+  content.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest(".live-start");
+    if (!button) return;
+    const section = button.closest<HTMLElement>(".live")!;
+    void import("./live-view.ts").then(({ startLive }) => startLive(section));
+  });
 // Before/after sliders: the range input moves the split between original and film.
 content.addEventListener("input", (event) => {
   const range = event.target;
@@ -93,4 +143,4 @@ content.addEventListener("input", (event) => {
 });
 syncBrowse();
 renderNav();
-await renderContent();
+await showContent();

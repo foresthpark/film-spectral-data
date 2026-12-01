@@ -1,12 +1,19 @@
+import { BW_COLOR, DYE_COLORS, LAYER_COLORS, NEUTRAL_COLORS } from "./colors.ts";
+import { differenceView } from "./difference-view.ts";
 import { examples, type ExamplePhoto } from "./examples.ts";
 import { lineChart, type Series } from "./line-chart.ts";
+import { liveSection, type EngineParity } from "./live-view.ts";
+import { originalView } from "./original-view.ts";
 import { escapeHtml } from "./stock-list.ts";
-import type { Columns, Stock, StockSummary } from "./types.ts";
+import type { Columns, Research, Stock, StockSummary } from "./types.ts";
 
-// Layers are red-, green- and blue-sensitive; they form cyan, magenta and yellow dyes.
-const LAYER_COLORS = ["#d64541", "#2e9e5b", "#3b6fd6"];
-const DYE_COLORS = ["#1aa3b8", "#c2398f", "#d9a400"];
-const BW_COLOR = "#777";
+export type Tab = "original" | "simulation" | "difference" | "examples";
+const TAB_LABELS: Record<Tab, string> = {
+  original: "Original measurements",
+  simulation: "Simulation profile",
+  difference: "Difference",
+  examples: "Examples",
+};
 // How far below the peak a sensitivity curve is drawn; datasheets show about 3 log units.
 const SENSITIVITY_RANGE_LOG = 3.5;
 const SOURCE_NOTES: Record<StockSummary["source"], string> = {
@@ -20,7 +27,25 @@ const LICENCE_FILE: Record<StockSummary["source"], string> = {
   Fotufilm: "FOTUFILM_LICENSE.txt",
 };
 
-export function stockDetail(stock: Stock, stocks: StockSummary[], photos: ExamplePhoto[]): string {
+/** The tabs this stock has: the datasheet ones only where measured data exists. */
+export function tabsFor(stock: StockSummary, photos: ExamplePhoto[]): Tab[] {
+  const hasExamples = photos.some((photo) => photo.stocks.includes(stock.id));
+  return [
+    ...(stock.hasResearch ? (["original"] as const) : []),
+    "simulation",
+    ...(stock.hasResearch ? (["difference"] as const) : []),
+    ...(hasExamples ? (["examples"] as const) : []),
+  ];
+}
+
+export function stockDetail(
+  stock: Stock,
+  stocks: StockSummary[],
+  photos: ExamplePhoto[],
+  tab: Tab,
+  research: Research | null,
+  parity: EngineParity | null,
+): string {
   const targetPrint = stocks.find((candidate) => candidate.id === stock.targetPrint);
   const facts: [string, string][] = [
     ["Manufacturer", escapeHtml(stock.manufacturer)],
@@ -31,6 +56,16 @@ export function stockDetail(stock: Stock, stocks: StockSummary[], photos: Exampl
     ],
     ["Measured under", escapeHtml(stock.referenceIlluminant ?? "-")],
     ["Densitometer", escapeHtml(densitometerName(stock.densitometer))],
+    [
+      "Base density (derived)",
+      stock.densityMinimum ? stock.densityMinimum.map((value) => value.toFixed(2)).join(", ") : "-",
+    ],
+    ...(stock.developmentMinutes === null
+      ? []
+      : ([["Development shown", `${stock.developmentMinutes} min (profile default)`]] as [
+          string,
+          string,
+        ][])),
     ["Profile id", `<code>${stock.id}</code>`],
   ];
 
@@ -40,17 +75,48 @@ export function stockDetail(stock: Stock, stocks: StockSummary[], photos: Exampl
     <h1>${escapeHtml(stock.name)}</h1>
     ${datasheetButton(stock)}
   </header>
-  <div class="charts">
-    <dl class="facts">${facts.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join("")}</dl>
-    ${charts(stock)}
-  </div>
-  ${examples(stock.id, stock.name, stock.kind === "Print paper", photos)}
+  ${tabBar(stock, tabsFor(stock, photos), tab)}
+  ${tabBody(stock, photos, tab, research, facts, parity)}
   <footer class="credit">
     <p>${SOURCE_NOTES[stock.source]}</p>
     <p>${escapeHtml(stock.credit)}</p>
+    <p>${escapeHtml(stock.changes)} <a href="data/licenses/CHANGELOG.txt">Changes</a></p>
     <p>${escapeHtml(stock.license)} <a href="data/licenses/${LICENCE_FILE[stock.source]}">Licence and notices</a></p>
   </footer>
 </article>`;
+}
+
+function tabBar(stock: StockSummary, tabs: Tab[], current: Tab): string {
+  const links = tabs
+    .map((tab) => {
+      const active = tab === current ? ' aria-current="page"' : "";
+      return `<a href="#/${stock.id}/${tab}"${active}>${TAB_LABELS[tab]}</a>`;
+    })
+    .join("");
+  return `<nav class="tabs" aria-label="Stock views">${links}</nav>`;
+}
+
+function tabBody(
+  stock: Stock,
+  photos: ExamplePhoto[],
+  tab: Tab,
+  research: Research | null,
+  facts: [string, string][],
+  parity: EngineParity | null,
+): string {
+  if (tab === "examples") {
+    // The live engine is local only (vp dev); production builds drop it.
+    const live = import.meta.env.DEV ? liveSection(stock.id, stock.name, photos, parity) : "";
+    return live + examples(stock.id, stock.name, stock.kind === "Print paper", photos);
+  }
+  if (tab === "original" && research) return originalView(research);
+  if (tab === "difference" && research) return differenceView(research);
+  return `<p class="muted">The simulation profile's own curves, in its native units. These are model parameters, not
+  densitometer readings: a datasheet's curves are not directly comparable with them.</p>
+  <div class="charts">
+    <dl class="facts">${facts.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join("")}</dl>
+    ${charts(stock)}
+  </div>`;
 }
 
 /** Profiles store densitometers as ids like "status_M"; show "Status M". */
@@ -60,12 +126,15 @@ function densitometerName(id: string | null): string {
   return name[0].toUpperCase() + name.slice(1);
 }
 
+/** A small arrow out of a box: the link opens another site. */
+const EXTERNAL_ICON = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
+
 function datasheetButton(stock: Stock): string {
   if (!stock.datasheet) return `<p class="no-datasheet">No datasheet found for this stock.</p>`;
   // Manufacturer sheets are copyrighted, so the site links to where they are already hosted.
   const host = new URL(stock.datasheet.url).hostname.replace(/^www\./, "");
   return `<a class="button" href="${escapeHtml(stock.datasheet.url)}" target="_blank" rel="noopener">
-    Download the original datasheet (PDF)</a>
+    Original datasheet <span class="button-tag">PDF ${EXTERNAL_ICON}</span></a>
     <p class="datasheet-note">${escapeHtml(stock.datasheet.title)}. Hosted by ${escapeHtml(host)}, not by this site.</p>`;
 }
 
@@ -86,18 +155,6 @@ function datasheetView(series: Series[]): Series[] {
   }));
 }
 
-/**
- * Profile curves start at 0; datasheet curves start at the film base, read with the stock's
- * densitometer (Status M for negatives). Adding the derived base makes them line up.
- */
-function withBase(series: Series[], densityMinimum: number[] | null): Series[] {
-  if (!densityMinimum) return series;
-  return series.map((line, channel) => ({
-    ...line,
-    values: line.values.map((value) => (value === null ? null : value + densityMinimum[channel])),
-  }));
-}
-
 function charts(stock: Stock): string {
   const isBw = stock.logSensitivity[0]?.length === 1;
   const layers = (columns: Columns, names: string[], colors: string[]): Series[] =>
@@ -115,12 +172,22 @@ function charts(stock: Stock): string {
     isBw ? ["Silver"] : ["Cyan dye", "Magenta dye", "Yellow dye"],
     isBw ? [BW_COLOR] : DYE_COLORS,
   );
-  if (stock.baseDensity)
-    dyeSeries.push({ label: "Base", color: "#999", values: stock.baseDensity, isDashed: true });
+  // B&W profiles store two base values per wavelength with no documented meaning, so only a plain
+  // spectrum is drawn rather than guessing which column is the base.
+  const isPlainSpectrum = stock.baseDensity?.every(
+    (value) => typeof value === "number" || value === null,
+  );
+  if (stock.baseDensity && isPlainSpectrum)
+    dyeSeries.push({
+      label: "Base",
+      color: NEUTRAL_COLORS.base,
+      values: stock.baseDensity,
+      isDashed: true,
+    });
   if (stock.midscaleNeutralDensity) {
     dyeSeries.push({
       label: "Mid-grey",
-      color: "#555",
+      color: NEUTRAL_COLORS.midGrey,
       values: stock.midscaleNeutralDensity,
       isDashed: true,
     });
@@ -130,16 +197,16 @@ function charts(stock: Stock): string {
     lineChart({
       title: "Spectral sensitivity",
       xLabel: "Wavelength (nm)",
-      yLabel: "Log sensitivity (peak = 0)",
+      yLabel: "Log sensitivity, peak shifted to 0 (display only)",
       x: stock.wavelengths,
       series: datasheetView(layers(stock.logSensitivity, layerNames, layerColors)),
     }),
     lineChart({
-      title: "Characteristic curves",
-      xLabel: "Log exposure (relative)",
-      yLabel: stock.densityMinimum ? "Density (base added, derived)" : "Density above base",
+      title: "Layer response",
+      xLabel: "Log exposure (relative, mid-grey = 0)",
+      yLabel: "Dye amount per layer (model)",
       x: stock.logExposure,
-      series: withBase(layers(stock.densityCurves, layerNames, layerColors), stock.densityMinimum),
+      series: layers(stock.densityCurves, layerNames, layerColors),
     }),
     lineChart({
       title: "Spectral dye density",

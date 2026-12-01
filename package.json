@@ -8,7 +8,9 @@
     "build": "tsc && vp build",
     "preview": "vp preview",
     "prepare": "vp config",
-    "export-data": "node scripts/export-profiles.mjs"
+    "export-data": "node scripts/export-profiles.mjs",
+    "build-engine": "cd engine && RUSTC=\"$(rustup which rustc)\" rustup run stable cargo build --release --target wasm32-unknown-unknown && mkdir -p ../local/engine && cp target/wasm32-unknown-unknown/release/film_engine.wasm ../local/engine/",
+    "engine-parity": "vpx scripts/engine-parity.mjs"
   },
   "devDependencies": {
     "typescript": "~7.0.2",

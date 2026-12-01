@@ -33,3 +33,10 @@ dist-ssr
 
 # Raw files downloaded by scripts/render-examples.py
 examples-cache/
+
+# Rust build output
+engine/target/
+docs/
+# Not published: the film engine (Rust source) and local-only data (datasheet readings, engine data)
+engine/
+local/
